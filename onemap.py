@@ -21,6 +21,7 @@ import credential_store as vault
 
 BASE = "https://www.onemap.gov.sg/api"
 USER_AGENT = "onemap-meetup/1.0"
+MAX_LOCATIONS = 10
 POSTAL_RE = re.compile(r"^(?:S)?(\d{6})$", re.IGNORECASE)
 
 

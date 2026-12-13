@@ -20,7 +20,7 @@ app = FastAPI(
 class MeetingRequest(BaseModel):
     locations: list[str] = Field(
         min_length=1,
-        max_length=100,
+        max_length=onemap.MAX_LOCATIONS,
         description="Postal codes or addresses, for example ['238823', 'Marina Bay Sands'].",
     )
     strategy: Literal["centroid", "median", "minimax"] = "centroid"

@@ -56,7 +56,8 @@ curl -X POST "http://127.0.0.1:8000/meeting-point" \
   }'
 ```
 
-The `centroid` strategy averages the latitude and longitude values. This is the
+Each request accepts between one and ten locations. The `centroid` strategy
+averages the latitude and longitude values. This is the
 default and gives the arithmetic middle. `median` minimises total travel
 distance, while `minimax` minimises the longest distance to one location.
 

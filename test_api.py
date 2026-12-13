@@ -50,6 +50,15 @@ def test_empty_location_list_is_rejected() -> None:
     assert response.status_code == 422
 
 
+def test_more_than_ten_locations_is_rejected() -> None:
+    client = TestClient(api.app)
+    response = client.post(
+        "/meeting-point",
+        json={"locations": ["238823"] * (onemap.MAX_LOCATIONS + 1)},
+    )
+    assert response.status_code == 422
+
+
 def test_unresolved_location_is_rejected(monkeypatch) -> None:
     monkeypatch.setattr(api.onemap, "OneMapClient", FakeClient)
     client = TestClient(api.app)

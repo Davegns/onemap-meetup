@@ -56,7 +56,8 @@ class MeetingApp:
         self.connect_button.pack(side="right")
         self.connect_button.bind("<Button-1>", lambda _e: self._connect())
 
-        tk.Label(outer, text="Enter one postal code or address per line.",
+        tk.Label(outer, text=f"Enter up to {onemap.MAX_LOCATIONS} postal codes "
+                             "or addresses, one per line.",
                  bg=BG, fg=MUTED, font=font(11)).pack(anchor="w", pady=(8, 6))
 
         card = tk.Frame(outer, bg=CARD, highlightthickness=1,
@@ -115,6 +116,12 @@ class MeetingApp:
             messagebox.showwarning(
                 "Not enough locations",
                 "Enter at least two postal codes or addresses.",
+                parent=self.window)
+            return
+        if len(lines) > onemap.MAX_LOCATIONS:
+            messagebox.showwarning(
+                "Too many locations",
+                f"Enter at most {onemap.MAX_LOCATIONS} postal codes or addresses.",
                 parent=self.window)
             return
 
