@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-.git/
-.env
-README.md
-test_*.py
-*.command
