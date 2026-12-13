@@ -1,5 +1,8 @@
 # OneMap Meeting Point API
 
+Live: <https://onemap.moafiqapi.com> — interactive docs at
+<https://onemap.moafiqapi.com/docs>.
+
 This project accepts postal codes or addresses and returns one middle GPS
 coordinate.
 
