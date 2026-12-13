@@ -63,5 +63,10 @@ Create a Dockerfile-based application in Coolify and use:
 
 - Build: Dockerfile
 - Port: `8000`
+- Health check path: `/health`
 - Environment: `ONEMAP_EMAIL=<your email>` and `ONEMAP_PASSWORD=<your password>`
+
+Create applications through the Coolify web page. Applications created through
+Coolify's REST API finish deploying in a few seconds without building an image
+and never receive a route from the proxy, so they answer `404 page not found`.
 
